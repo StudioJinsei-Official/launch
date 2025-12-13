@@ -1,6 +1,6 @@
 # 作業履歴・プロセス
 
-## 2025-12-13: SEO対策・Google Search Console設定
+## 2025-12-13: SEO対策・Google Search Console設定・ドメイン設定
 
 ### 実施内容
 
@@ -40,7 +40,41 @@ Sitemap: https://www.studiojinsei.com/sitemap.xml
 - 更新頻度: weekly
 - 優先度: 1.0
 
-#### 4. Google Search Console 設定
+#### 4. Vercel独自ドメイン設定
+
+**使用ドメイン**: `studiojinsei.com`（エックスサーバーで取得）
+
+**Vercel側の設定**:
+1. プロジェクトの「Settings」→「Domains」へ
+2. ドメイン `studiojinsei.com` を入力
+3. Vercelが自動的に以下のDNS設定情報を表示：
+   ```
+   Type: A
+   Name: @
+   Value: 76.76.21.21
+
+   Type: CNAME
+   Name: www
+   Value: cname.vercel-dns.com
+   ```
+
+**エックスサーバー側の設定**:
+実際には**DNSレコードの手動追加は不要だった**。
+- Vercelが自動的にドメイン設定を処理
+- ドメインのステータスが自動的に「Valid Configuration」になった
+- 数分で反映完了
+
+**所感**:
+- エックスサーバーで取得したドメインの場合、Vercelが自動でDNS設定を処理してくれるため楽だった
+- お名前.comなど他のレジストラで取得した場合は、手動でDNSレコード追加が必要になる可能性がある
+  - Aレコード: ホスト名 `@`, 内容 `76.76.21.21`
+  - CNAMEレコード: ホスト名 `www`, 内容 `cname.vercel-dns.com`
+
+**DNS反映時間**:
+- 通常: 数分〜数時間
+- 最大: 48時間
+
+#### 5. Google Search Console 設定
 
 **登録方法**: URLプレフィックス（`https://www.studiojinsei.com/`）
 
@@ -58,7 +92,7 @@ Sitemap: https://www.studiojinsei.com/sitemap.xml
 - ✅ サイトマップ送信: 成功
 - ⏳ URL検査: まだ反映されていない（インデックス待ち）
 
-#### 5. トラブルシューティング
+#### 6. トラブルシューティング
 
 **発生したエラー**:
 サイトマップ送信時に「URLがプロパティ内にありません」エラー

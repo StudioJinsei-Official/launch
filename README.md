@@ -2,11 +2,11 @@
 
 Coming Soon サイト
 
-## URLs
+## URL
 
 - **Production**: https://www.studiojinsei.com/
 - **Vercel**: https://studio-jinsei.vercel.app/
-- **Google Search Console**: [process.md](./process.md#参考リンク) を参照
+- **Google Search Console**: [docs/process.md](./docs/process.md#参考リンク) を参照
 
 ## プロジェクト概要
 
@@ -37,48 +37,9 @@ https://vercel.com にアクセスして「Sign Up」または「Log In」
 
 「Deploy」をクリックすると自動でデプロイされます。
 
-## エックスサーバーでのドメイン設定
+## 独自ドメイン設定
 
-### Vercel側の設定
-
-1. プロジェクトの「Settings」→「Domains」へ
-2. あなたのドメイン（例：`studiojinsei.com`）を入力
-3. Vercelが表示するDNS設定情報をメモ：
-   ```
-   Type: A
-   Name: @
-   Value: 76.76.21.21
-
-   Type: CNAME
-   Name: www
-   Value: cname.vercel-dns.com
-   ```
-
-### エックスサーバー側の設定
-
-1. エックスサーバーのサーバーパネルにログイン
-2. 「DNSレコード設定」→対象ドメインを選択
-3. 「DNSレコード追加」で以下を追加：
-
-   **Aレコード**
-   - ホスト名: 空欄（@の代わり）
-   - 種別: A
-   - 内容: `76.76.21.21`
-   - 優先度: 0
-
-   **CNAMEレコード（wwwサブドメイン用）**
-   - ホスト名: `www`
-   - 種別: CNAME
-   - 内容: `cname.vercel-dns.com`
-   - 優先度: 0
-
-4. 「確認画面へ進む」→「追加する」
-
-### DNS反映時間
-
-DNS設定の反映には**最大48時間**かかる場合がありますが、通常は**数時間〜1日**で完了します。
-
-Vercelのダッシュボードで、ドメインのステータスが「Valid Configuration」になれば成功です。
+Vercelでの独自ドメイン設定手順とDNS設定については [docs/process.md](./docs/process.md#4-vercel独自ドメイン設定) を参照してください。
 
 ## ファイル構成
 
@@ -88,8 +49,9 @@ Vercelのダッシュボードで、ドメインのステータスが「Valid Co
 ├── style.css       # スタイルシート
 ├── robots.txt      # 検索エンジンクローラー設定
 ├── sitemap.xml     # サイトマップ
-├── process.md      # 作業履歴・プロセス
-├── error.md        # エラー・トラブルシューティング記録
+├── docs/
+│   ├── process.md  # 作業履歴・プロセス
+│   └── error.md    # エラー・トラブルシューティング記録
 ├── .gitignore      # Git除外設定
 └── README.md       # このファイル
 ```
@@ -102,8 +64,8 @@ Vercelのダッシュボードで、ドメインのステータスが「Valid Co
 - sitemap.xml（サイト構造マップ）
 - Google Search Console登録・設定
 
-**詳細**: [process.md](./process.md) を参照
-**トラブルシューティング**: [error.md](./error.md) を参照
+**詳細**: [docs/process.md](./docs/process.md) を参照
+**トラブルシューティング**: [docs/error.md](./docs/error.md) を参照
 
 ## 今後の拡張性
 
