@@ -6,6 +6,8 @@ Coming Soon サイト
 
 - **Production**: https://www.studiojinsei.com/
 - **Vercel**: https://studio-jinsei.vercel.app/
+- **Google Search Console (個人)**: https://search.google.com/search-console/users?resource_id=https%3A%2F%2Fwww.studiojinsei.com%2F
+- **Google Search Console (会社)**: https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fwww.studiojinsei.com%2F
 
 ## プロジェクト概要
 

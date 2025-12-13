@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://studiojinsei.com/sitemap.xml
+Sitemap: https://www.studiojinsei.com/sitemap.xml
