@@ -4,7 +4,7 @@ Coming Soon サイト
 
 ## URLs
 
-- **Production**: TBD (独自ドメイン設定後)
+- **Production**: https://www.studiojinsei.com/
 - **Vercel**: https://studio-jinsei.vercel.app/
 
 ## プロジェクト概要
