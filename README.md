@@ -6,8 +6,7 @@ Coming Soon サイト
 
 - **Production**: https://www.studiojinsei.com/
 - **Vercel**: https://studio-jinsei.vercel.app/
-- **Google Search Console (個人)**: https://search.google.com/search-console/users?resource_id=https%3A%2F%2Fwww.studiojinsei.com%2F
-- **Google Search Console (会社)**: https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fwww.studiojinsei.com%2F
+- **Google Search Console**: [process.md](./process.md#参考リンク) を参照
 
 ## プロジェクト概要
 
@@ -87,48 +86,24 @@ Vercelのダッシュボードで、ドメインのステータスが「Valid Co
 .
 ├── index.html      # メインHTML
 ├── style.css       # スタイルシート
+├── robots.txt      # 検索エンジンクローラー設定
+├── sitemap.xml     # サイトマップ
+├── process.md      # 作業履歴・プロセス
+├── error.md        # エラー・トラブルシューティング記録
 ├── .gitignore      # Git除外設定
 └── README.md       # このファイル
 ```
 
 ## SEO対策
 
-### 実装済みの対策
+実装済みのSEO対策：
+- HTMLメタタグ（キーワード、Open Graph、Twitter Card）
+- robots.txt（検索エンジンクローラー許可）
+- sitemap.xml（サイト構造マップ）
+- Google Search Console登録・設定
 
-#### 1. HTMLメタタグ
-- **タイトル**: StudioJinsei / スタジオジンセイ - Coming Soon
-- **メタキーワード**: StudioJinsei, スタジオジンセイ, Studio Jinsei, studiojinsei, スタジオ ジンセイ, studioJinsei, STUDIOJINSEI
-- **説明文**: StudioJinsei（スタジオジンセイ）の公式サイト。新しいクリエイティブスタジオとして近日公開予定です。
-- **H1タグ**: StudioJinsei
-- **H2タグ**: スタジオジンセイ
-- **Open Graph タグ**: Facebook/SNS共有用
-- **Twitter Card タグ**: Twitter共有用
-- **robots メタタグ**: 検索エンジンにインデックス許可
-
-#### 2. robots.txt
-検索エンジンクローラーに全ページのクロールを許可
-
-#### 3. sitemap.xml
-検索エンジンがサイト構造を理解しやすくするためのサイトマップ
-
-### 検索エンジンへの登録（推奨）
-
-デプロイ後、以下の作業を行うことで検索結果に早く表示されるようになります：
-
-#### Google Search Console
-1. https://search.google.com/search-console にアクセス
-2. プロパティを追加：`studiojinsei.com` を登録
-3. 所有権の確認（DNS認証またはHTMLファイル認証）
-4. サイトマップを送信：`https://studiojinsei.com/sitemap.xml`
-5. 「URL検査」から手動でインデックスをリクエスト
-
-#### Bing Webmaster Tools
-1. https://www.bing.com/webmasters にアクセス
-2. サイトを追加：`studiojinsei.com`
-3. 所有権の確認
-4. サイトマップを送信：`https://studiojinsei.com/sitemap.xml`
-
-**注意**: 検索エンジンにインデックスされるまで通常数日〜数週間かかります。Google Search Consoleから手動リクエストすると数時間〜数日に短縮できます。
+**詳細**: [process.md](./process.md) を参照
+**トラブルシューティング**: [error.md](./error.md) を参照
 
 ## 今後の拡張性
 

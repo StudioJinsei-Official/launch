@@ -1,0 +1,96 @@
+# 作業履歴・プロセス
+
+## 2025-12-13: SEO対策・Google Search Console設定
+
+### 実施内容
+
+#### 1. SEOメタタグの追加
+**ファイル**: `index.html`
+
+追加したメタタグ：
+- **キーワード**: StudioJinsei, スタジオジンセイ, Studio Jinsei, studiojinsei, スタジオ ジンセイ, studioJinsei, STUDIOJINSEI
+- **説明文**: StudioJinsei（スタジオジンセイ）の公式サイト。新しいクリエイティブスタジオとして近日公開予定です。
+- **robots**: index, follow（検索エンジンにインデックス許可）
+- **googlebot**: index, follow
+- **Open Graph タグ**: Facebook/SNS共有用
+  - og:type, og:url, og:title, og:description, og:site_name, og:locale
+- **Twitter Card タグ**: Twitter共有用
+  - twitter:card, twitter:title, twitter:description
+- **canonical URL**: 正規URL指定
+- **language**: Japanese
+
+#### 2. robots.txt の作成
+**ファイル**: `robots.txt`
+
+```txt
+User-agent: *
+Allow: /
+
+Sitemap: https://www.studiojinsei.com/sitemap.xml
+```
+
+検索エンジンクローラーに全ページのクロールを許可。
+
+#### 3. sitemap.xml の作成
+**ファイル**: `sitemap.xml`
+
+検索エンジンがサイト構造を理解しやすくするためのサイトマップ。
+- URL: https://www.studiojinsei.com/
+- 更新日: 2025-12-13
+- 更新頻度: weekly
+- 優先度: 1.0
+
+#### 4. Google Search Console 設定
+
+**登録方法**: URLプレフィックス（`https://www.studiojinsei.com/`）
+
+**認証方法**: HTMLメタタグ
+- 個人アカウント用: `<meta name="google-site-verification" content="5YN7XUxo9SIC95o5N-sv0FKXnCgyles6t1Yj5aQu2pk" />`
+- 会社アカウント用: `<meta name="google-site-verification" content="Kd7kuwLQq61qxYUPzdS_UlXFqa76ZKkyTQww4RGp60I" />`
+
+**実施した設定**:
+1. プロパティ追加（URLプレフィックス）
+2. メタタグ認証
+3. サイトマップ送信: `sitemap.xml`
+4. URL検査・インデックス登録リクエスト: `https://www.studiojinsei.com/`
+
+**現在の状況**:
+- ✅ サイトマップ送信: 成功
+- ⏳ URL検査: まだ反映されていない（インデックス待ち）
+
+#### 5. トラブルシューティング
+
+**発生したエラー**:
+サイトマップ送信時に「URLがプロパティ内にありません」エラー
+
+**詳細**: [error.md](./error.md) を参照
+
+**解決方法**:
+Search Consoleが `https://www.studiojinsei.com/`（wwwあり）で登録されていたため、すべてのURLを統一：
+- sitemap.xml の `<loc>` タグ
+- index.html の canonical URL
+- index.html の Open Graph URL
+- robots.txt のサイトマップURL
+
+→ すべて `https://www.studiojinsei.com/`（wwwあり）に修正
+
+### Git コミット履歴
+
+```
+cc39b21 - Add company Google Search Console verification tag
+0a48516 - Fix all URLs to use www subdomain for Search Console consistency
+cf1a0a7 - Add error tracking document for troubleshooting history
+```
+
+### 次のアクション
+
+- [ ] 数時間〜1日後にURL検査で再確認
+- [ ] 数日後にGoogle検索で「StudioJinsei」「スタジオジンセイ」で実際に検索
+- [ ] （オプション）Bing Webmaster Tools への登録
+
+### 参考リンク
+
+- Google Search Console (個人): https://search.google.com/search-console/users?resource_id=https%3A%2F%2Fwww.studiojinsei.com%2F
+- Google Search Console (会社): https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fwww.studiojinsei.com%2F
+
+---
