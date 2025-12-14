@@ -26,7 +26,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.studiojinsei.com/sitemap.xml
+Sitemap: https://studiojinsei.com/sitemap.xml
 ```
 
 検索エンジンクローラーに全ページのクロールを許可。
@@ -35,7 +35,7 @@ Sitemap: https://www.studiojinsei.com/sitemap.xml
 **ファイル**: `sitemap.xml`
 
 検索エンジンがサイト構造を理解しやすくするためのサイトマップ。
-- URL: https://www.studiojinsei.com/
+- URL: https://studiojinsei.com/
 - 更新日: 2025-12-13
 - 更新頻度: weekly
 - 優先度: 1.0
@@ -74,7 +74,7 @@ Sitemap: https://www.studiojinsei.com/sitemap.xml
 - 通常: 数分〜数時間
 - 最大: 48時間
 
-#### 5. Google Search Console 設定
+#### 5. Google Search Console 設定（初回 - www あり）
 
 **登録方法**: URLプレフィックス（`https://www.studiojinsei.com/`）
 
@@ -88,11 +88,34 @@ Sitemap: https://www.studiojinsei.com/sitemap.xml
 3. サイトマップ送信: `sitemap.xml`
 4. URL検査・インデックス登録リクエスト: `https://www.studiojinsei.com/`
 
-**現在の状況**:
+**結果**:
 - ✅ サイトマップ送信: 成功
 - ⏳ URL検査: まだ反映されていない（インデックス待ち）
 
-#### 6. トラブルシューティング
+**問題点**:
+- `www` ありで登録したが、モダンなサイトは `www` なしが主流
+- `www` はエラーの温床になりやすい
+- → `www` なしに統一することを決定
+
+#### 6. URL統一変更（www あり → www なし）
+
+**決定事項**: すべてのURLを `www` なし（`https://studiojinsei.com/`）に統一
+
+**実施内容**:
+1. Search Console認証メタタグを削除（両アカウント）
+2. すべてのURLを `www` なしに変更：
+   - sitemap.xml の `<loc>` タグ: `https://studiojinsei.com/`
+   - index.html の canonical URL: `https://studiojinsei.com/`
+   - index.html の Open Graph URL: `https://studiojinsei.com/`
+   - robots.txt のサイトマップURL: `https://studiojinsei.com/sitemap.xml`
+
+**次のステップ**:
+1. Vercelのドメイン設定で `www` → `www` なしへのリダイレクト設定（要対応）
+2. Search Console 再登録（`https://studiojinsei.com`、wwwなし）
+
+**詳細**: [error.md](./error.md#2025-12-13-www-ありなし-url統一問題) を参照
+
+#### 7. トラブルシューティング
 
 **発生したエラー**:
 サイトマップ送信時に「URLがプロパティ内にありません」エラー
@@ -118,13 +141,24 @@ cf1a0a7 - Add error tracking document for troubleshooting history
 
 ### 次のアクション
 
+- [ ] Vercelで `www` → `www` なしへのリダイレクト設定
+- [ ] Search Console 再登録（`https://studiojinsei.com`、wwwなし）
+  - [ ] 個人アカウントで再登録
+  - [ ] 会社アカウントで再登録
+  - [ ] サイトマップ送信
+  - [ ] URL検査・インデックス登録リクエスト
 - [ ] 数時間〜1日後にURL検査で再確認
 - [ ] 数日後にGoogle検索で「StudioJinsei」「スタジオジンセイ」で実際に検索
 - [ ] （オプション）Bing Webmaster Tools への登録
 
 ### 参考リンク
 
-- Google Search Console (個人): https://search.google.com/search-console/users?resource_id=https%3A%2F%2Fwww.studiojinsei.com%2F
-- Google Search Console (会社): https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fwww.studiojinsei.com%2F
+**Search Console（www あり - 旧）**:
+- ~~個人: https://search.google.com/search-console/users?resource_id=https%3A%2F%2Fwww.studiojinsei.com%2F~~
+- ~~会社: https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fwww.studiojinsei.com%2F~~
+
+**Search Console（www なし - 新）**:
+- 個人: 再登録待ち
+- 会社: 再登録待ち
 
 ---
