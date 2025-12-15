@@ -4,9 +4,9 @@ Coming Soon サイト
 
 ## URL
 
-- **Production**: https://www.studiojinsei.com/
-- **Vercel**: https://studio-jinsei.vercel.app/
-- **Google Search Console**: [docs/process.md](./docs/process.md#参考リンク) を参照
+- **Production**: https://studiojinsei.com/
+- **Vercel**: https://launch-blond.vercel.app/
+- **Google Search Console**: https://search.google.com/search-console?resource_id=https%3A%2F%2Fstudiojinsei.com%2F
 
 ## プロジェクト概要
 
