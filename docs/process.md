@@ -1,5 +1,87 @@
 # 作業履歴・プロセス
 
+## 2025-12-15: Vercelドメイン移行完了・Google Search Console再登録
+
+### 実施内容
+
+#### 1. Vercelドメイン移行問題の解決
+
+**発生した問題**: 会社アカウントでドメイン追加時に「別のVercelアカウントにリンクされている」エラー
+
+**解決手順**:
+1. Xserverドメインでネームサーバーを一時的に「XServer Domain」に変更
+2. rin5uronのVercel → Domains → `studiojinsei.com` を削除
+3. 会社のVercel → Domains で `studiojinsei.com` を追加
+4. Xserverドメインでネームサーバーをvercelに戻す
+   - NS1.VERCEL-DNS.COM
+   - NS2.VERCEL-DNS.COM
+
+**結果**: ✅ ドメイン移行完了、Valid Configuration
+
+**詳細**: [error.md](./error.md#2025-12-15-vercelドメイン移行エラー) を参照
+
+#### 2. Google Search Console 再登録
+
+**登録URL**: `https://studiojinsei.com`（wwwなし）
+
+**手順**:
+1. Google Search Console にアクセス
+2. 会社のGoogleアカウントでログイン
+3. 「プロパティを追加」→「URLプレフィックス」
+4. `https://studiojinsei.com` を入力
+5. HTMLタグで認証
+6. 認証メタタグをindex.htmlに追加
+7. サイトマップ送信
+
+### 最終的なドメイン設定
+
+| 項目 | 値 |
+|------|-----|
+| メインドメイン | studiojinsei.com（wwwなし） |
+| Vercel URL | launch-blond.vercel.app |
+| GitHubアカウント | StudioJinsei-Official |
+| ネームサーバー | NS1.VERCEL-DNS.COM, NS2.VERCEL-DNS.COM |
+
+---
+
+## 2025-12-14: Vercel移行（個人→会社アカウント）・ドメイン統一
+
+### 実施内容
+
+#### 1. Vercelアカウント移行
+
+**目的**: 個人アカウント（rin5uron）から会社アカウント（StudioJinsei-Official）へ移行
+
+**手順**:
+1. 会社のGitHubアカウント（StudioJinsei-Official）でVercelにログイン
+2. リポジトリ `launch` をインポート
+3. デプロイ完了 → `launch-blond.vercel.app` が発行される
+
+#### 2. ドメイン設定変更
+
+**変更内容**: wwwありを廃止、wwwなしに統一
+
+| 変更前 | 変更後 |
+|--------|--------|
+| studiojinsei.com + www.studiojinsei.com | studiojinsei.com のみ |
+
+**手順**:
+1. 旧Vercel（rin5uronアカウント）からドメイン削除
+2. 新Vercel（会社アカウント）で `studiojinsei.com` のみ設定
+3. `www.studiojinsei.com` は追加しない（wwwなしに統一）
+
+**理由**: wwwはバグの温床になりやすく、モダンなサイトはwwwなしが主流
+
+### 次のアクション
+
+- [ ] Google Search Console 再登録（`https://studiojinsei.com`、wwwなし）
+  - [ ] 会社アカウントで登録
+  - [ ] 認証メタタグをindex.htmlに追加
+  - [ ] サイトマップ送信
+  - [ ] URL検査・インデックス登録リクエスト
+
+---
+
 ## 2025-12-13: SEO対策・Google Search Console設定・ドメイン設定
 
 ### 実施内容

@@ -1,5 +1,47 @@
 # エラー・トラブルシューティング記録
 
+## 2025-12-15: Vercelドメイン移行エラー
+
+### 問題
+個人アカウント（rin5uron）から会社アカウント（StudioJinsei-Official）へVercel移行時に、ドメイン設定でエラーが発生。
+
+**エラー詳細:**
+- 会社アカウントのVercelでドメイン追加時に「This domain is linked to another Vercel account」エラー
+- 旧アカウントでプロジェクト削除後もエラーが継続
+- 旧アカウントのDomainsからドメイン削除しようとすると「studiojinsei.com cannot be removed since it's still using Vercel Nameservers」エラー
+
+### 原因
+1. プロジェクトを削除しても、Vercelアカウントレベルの「Domains」にドメイン管理が残っていた
+2. ネームサーバーがVercel（NS1.VERCEL-DNS.COM）に向いていたため、ドメインを削除できなかった
+3. XserverドメインでDNSレコード設定しようとしたが、Xserverサーバー未契約のため設定不可
+
+### 解決方法
+
+#### 1. ネームサーバーを一時的に変更
+XserverドメインでネームサーバーをVercelから外す（「XServer Domain」を選択）
+
+#### 2. 旧アカウントからドメイン削除
+rin5uronのVercel → Domains → studiojinsei.com を削除
+
+#### 3. 会社アカウントでドメイン再設定
+会社のVercel → Domains でstudiojinsei.comを追加
+
+#### 4. ネームサーバーをVercelに戻す
+Xserverドメインで「その他のサービスで利用する」を選択し、Vercelネームサーバーを設定：
+- NS1.VERCEL-DNS.COM
+- NS2.VERCEL-DNS.COM
+
+### 結果
+- ✅ ドメイン移行完了
+- ✅ studiojinsei.com が会社アカウントのVercelで「Valid Configuration」
+
+### 教訓
+- Vercelでプロジェクト削除しても、アカウントレベルのDomains管理は別で残る
+- ネームサーバーがVercelに向いている場合、ドメイン削除前にネームサーバーを変更する必要がある
+- Xserverドメインのみ（サーバー未契約）の場合、DNSレコード設定はXserverドメイン側ではできない
+
+---
+
 ## 2025-12-13: Google Search Console サイトマップエラー
 
 ### 問題
