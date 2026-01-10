@@ -16,100 +16,75 @@ body {
 .container {
     max-width: 980px;
     margin: 0 auto;
-    padding: 80px 20px;
+    padding: 120px 20px;
 }
 
 /* ヒーローセクション */
 .hero {
     text-align: center;
-    margin-bottom: 120px;
-    padding: 60px 0;
+    margin-bottom: 160px;
+    padding: 0;
 }
 
 .logo-image {
-    max-width: 400px;
+    max-width: 320px;
     width: 100%;
     height: auto;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
     display: block;
     margin-left: auto;
     margin-right: auto;
 }
 
 .subtitle {
-    font-size: 1.25rem;
+    font-size: 1rem;
     font-weight: 400;
-    color: #6e6e73;
-    letter-spacing: 0.01em;
-}
-
-/* セクションタイトル */
-.section-title {
-    font-size: 2rem;
-    font-weight: 600;
-    color: #1d1d1f;
-    margin-bottom: 60px;
-    text-align: center;
-    letter-spacing: -0.02em;
-}
-
-/* 事業紹介 */
-.about {
-    text-align: center;
-    margin-bottom: 120px;
-}
-
-.about-text {
-    font-size: 1.25rem;
-    font-weight: 400;
-    line-height: 1.8;
-    color: #424245;
-    letter-spacing: -0.01em;
+    color: #86868b;
+    letter-spacing: 0.05em;
 }
 
 /* 事業構成 */
 .services {
-    margin-bottom: 120px;
+    margin-bottom: 160px;
 }
 
 .service-item {
-    display: grid;
-    grid-template-columns: 40px 1fr;
-    gap: 32px;
-    padding: 48px 0;
-    border-bottom: 1px solid #d2d2d7;
+    padding: 64px 0;
+    border-bottom: 1px solid #e5e5e7;
 }
 
 .service-item:last-child {
     border-bottom: none;
 }
 
-.service-number {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: #6e6e73;
-    line-height: 1.2;
+.service-content {
+    max-width: 720px;
+    margin: 0 auto;
 }
 
-.service-content {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+.service-number {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #86868b;
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 16px;
 }
 
 .service-title {
-    font-size: 1.5rem;
+    font-size: 2rem;
     font-weight: 600;
     color: #1d1d1f;
-    margin-bottom: 4px;
-    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
 }
 
 .service-subtitle {
     font-size: 1rem;
     font-weight: 400;
     color: #86868b;
-    margin-bottom: 8px;
+    margin-bottom: 24px;
     letter-spacing: 0.01em;
 }
 
@@ -117,15 +92,16 @@ body {
     font-size: 1rem;
     line-height: 1.8;
     color: #424245;
-    margin-top: 8px;
+    margin-bottom: 24px;
 }
 
 .service-link {
     font-size: 1rem;
     color: #1d1d1f;
     text-decoration: none;
-    margin-top: 8px;
     display: inline-block;
+    padding-bottom: 2px;
+    border-bottom: 1px solid #1d1d1f;
     transition: opacity 0.2s ease;
 }
 
@@ -136,24 +112,24 @@ body {
 .service-coming-soon {
     font-size: 1rem;
     color: #86868b;
-    margin-top: 8px;
-    font-style: italic;
+    font-style: normal;
 }
 
 /* SNSリンク */
 .social {
     text-align: center;
-    padding: 60px 0;
-    border-top: 1px solid #d2d2d7;
+    padding: 80px 0 0 0;
+    border-top: 1px solid #e5e5e7;
     display: flex;
     justify-content: center;
-    gap: 32px;
+    gap: 40px;
 }
 
 .social-link {
-    font-size: 1rem;
+    font-size: 0.875rem;
     color: #424245;
     text-decoration: none;
+    letter-spacing: 0.05em;
     transition: opacity 0.2s ease;
 }
 
@@ -164,75 +140,58 @@ body {
 /* レスポンシブ対応 */
 @media (max-width: 768px) {
     .container {
-        padding: 60px 16px;
+        padding: 80px 16px;
     }
 
     .hero {
-        margin-bottom: 80px;
-        padding: 40px 0;
+        margin-bottom: 120px;
     }
 
     .logo-image {
-        max-width: 300px;
-    }
-
-    .subtitle {
-        font-size: 1.125rem;
-    }
-
-    .section-title {
-        font-size: 1.75rem;
-        margin-bottom: 48px;
-    }
-
-    .about {
-        margin-bottom: 80px;
-    }
-
-    .about-text {
-        font-size: 1.125rem;
+        max-width: 280px;
     }
 
     .service-item {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 32px 0;
-    }
-
-    .service-number {
-        font-size: 1.25rem;
+        padding: 48px 0;
     }
 
     .service-title {
-        font-size: 1.25rem;
+        font-size: 1.75rem;
     }
 
     .services {
-        margin-bottom: 80px;
+        margin-bottom: 120px;
     }
 
     .social {
         flex-direction: column;
-        gap: 16px;
-        padding: 40px 0;
+        gap: 24px;
+        padding: 60px 0 0 0;
     }
 }
 
 @media (max-width: 480px) {
     .container {
-        padding: 40px 12px;
+        padding: 60px 12px;
     }
 
     .hero {
-        margin-bottom: 60px;
-        padding: 32px 0;
+        margin-bottom: 100px;
     }
 
     .logo-image {
-        max-width: 250px;
+        max-width: 240px;
     }
 
-    .about-text {
-        font-size: 1rem;
+    .service-item {
+        padding: 40px 0;
+    }
+
+    .service-title {
+        font-size: 1.5rem;
+    }
+
+    .service-description {
+        font-size: 0.9375rem;
     }
 }
