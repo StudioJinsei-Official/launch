@@ -26,12 +26,14 @@ body {
     padding: 60px 0;
 }
 
-.logo {
-    font-size: 3.5rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    margin-bottom: 12px;
-    color: #1d1d1f;
+.logo-image {
+    max-width: 400px;
+    width: 100%;
+    height: auto;
+    margin-bottom: 16px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .subtitle {
@@ -46,7 +48,7 @@ body {
     font-size: 2rem;
     font-weight: 600;
     color: #1d1d1f;
-    margin-bottom: 40px;
+    margin-bottom: 60px;
     text-align: center;
     letter-spacing: -0.02em;
 }
@@ -65,6 +67,100 @@ body {
     letter-spacing: -0.01em;
 }
 
+/* 事業構成 */
+.services {
+    margin-bottom: 120px;
+}
+
+.service-item {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 32px;
+    padding: 48px 0;
+    border-bottom: 1px solid #d2d2d7;
+}
+
+.service-item:last-child {
+    border-bottom: none;
+}
+
+.service-number {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #6e6e73;
+    line-height: 1.2;
+}
+
+.service-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.service-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1d1d1f;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+}
+
+.service-subtitle {
+    font-size: 1rem;
+    font-weight: 400;
+    color: #86868b;
+    margin-bottom: 8px;
+    letter-spacing: 0.01em;
+}
+
+.service-description {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #424245;
+    margin-top: 8px;
+}
+
+.service-link {
+    font-size: 1rem;
+    color: #1d1d1f;
+    text-decoration: none;
+    margin-top: 8px;
+    display: inline-block;
+    transition: opacity 0.2s ease;
+}
+
+.service-link:hover {
+    opacity: 0.6;
+}
+
+.service-coming-soon {
+    font-size: 1rem;
+    color: #86868b;
+    margin-top: 8px;
+    font-style: italic;
+}
+
+/* SNSリンク */
+.social {
+    text-align: center;
+    padding: 60px 0;
+    border-top: 1px solid #d2d2d7;
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+}
+
+.social-link {
+    font-size: 1rem;
+    color: #424245;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.social-link:hover {
+    opacity: 0.6;
+}
+
 /* レスポンシブ対応 */
 @media (max-width: 768px) {
     .container {
@@ -76,8 +172,8 @@ body {
         padding: 40px 0;
     }
 
-    .logo {
-        font-size: 2.5rem;
+    .logo-image {
+        max-width: 300px;
     }
 
     .subtitle {
@@ -86,7 +182,7 @@ body {
 
     .section-title {
         font-size: 1.75rem;
-        margin-bottom: 32px;
+        margin-bottom: 48px;
     }
 
     .about {
@@ -95,6 +191,30 @@ body {
 
     .about-text {
         font-size: 1.125rem;
+    }
+
+    .service-item {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 32px 0;
+    }
+
+    .service-number {
+        font-size: 1.25rem;
+    }
+
+    .service-title {
+        font-size: 1.25rem;
+    }
+
+    .services {
+        margin-bottom: 80px;
+    }
+
+    .social {
+        flex-direction: column;
+        gap: 16px;
+        padding: 40px 0;
     }
 }
 
@@ -108,8 +228,8 @@ body {
         padding: 32px 0;
     }
 
-    .logo {
-        font-size: 2rem;
+    .logo-image {
+        max-width: 250px;
     }
 
     .about-text {
