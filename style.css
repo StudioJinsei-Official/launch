@@ -38,25 +38,7 @@ body {
     font-size: 1.25rem;
     font-weight: 400;
     color: #6e6e73;
-    margin-bottom: 48px;
     letter-spacing: 0.01em;
-}
-
-.concept {
-    font-size: 1.5rem;
-    font-weight: 400;
-    line-height: 1.8;
-    color: #1d1d1f;
-    margin-bottom: 24px;
-    letter-spacing: -0.01em;
-}
-
-.concept-sub {
-    font-size: 1.125rem;
-    font-weight: 400;
-    line-height: 1.8;
-    color: #6e6e73;
-    letter-spacing: -0.01em;
 }
 
 /* セクションタイトル */
@@ -64,145 +46,23 @@ body {
     font-size: 2rem;
     font-weight: 600;
     color: #1d1d1f;
-    margin-bottom: 60px;
+    margin-bottom: 40px;
     text-align: center;
     letter-spacing: -0.02em;
 }
 
-/* サービス項目 */
-.services {
+/* 事業紹介 */
+.about {
+    text-align: center;
     margin-bottom: 120px;
 }
 
-.service-item {
-    display: grid;
-    grid-template-columns: 40px 1fr;
-    gap: 32px;
-    padding: 48px 0;
-    border-bottom: 1px solid #d2d2d7;
-}
-
-.service-item:last-child {
-    border-bottom: none;
-}
-
-.service-number {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: #6e6e73;
-    line-height: 1.2;
-}
-
-.service-content {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.service-title {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: #1d1d1f;
-    margin-bottom: 4px;
-    letter-spacing: -0.01em;
-}
-
-.service-subtitle {
-    font-size: 1rem;
+.about-text {
+    font-size: 1.25rem;
     font-weight: 400;
-    color: #86868b;
-    margin-bottom: 8px;
-    letter-spacing: 0.01em;
-}
-
-.service-list {
-    list-style: none;
-    padding-left: 0;
-    margin: 16px 0;
-}
-
-.service-list li {
-    font-size: 1rem;
     line-height: 1.8;
     color: #424245;
-    margin-bottom: 8px;
-    padding-left: 20px;
-    position: relative;
-}
-
-.service-list li::before {
-    content: "・";
-    position: absolute;
-    left: 0;
-    color: #86868b;
-}
-
-.service-subsection {
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid #e5e5e7;
-}
-
-.service-subheading {
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: #1d1d1f;
-    margin-bottom: 12px;
     letter-spacing: -0.01em;
-}
-
-.service-note {
-    font-size: 0.875rem;
-    color: #86868b;
-    margin-top: 8px;
-    line-height: 1.6;
-}
-
-/* スタンス */
-.stance {
-    margin-bottom: 120px;
-    text-align: center;
-}
-
-.stance-list {
-    list-style: none;
-    padding: 0;
-    display: inline-block;
-    text-align: left;
-}
-
-.stance-list li {
-    font-size: 1.125rem;
-    line-height: 2;
-    color: #424245;
-    margin-bottom: 12px;
-    padding-left: 24px;
-    position: relative;
-}
-
-.stance-list li::before {
-    content: "—";
-    position: absolute;
-    left: 0;
-    color: #86868b;
-}
-
-/* お問い合わせ */
-.contact {
-    text-align: center;
-    padding: 60px 0;
-    border-top: 1px solid #d2d2d7;
-}
-
-.contact-text {
-    font-size: 1.125rem;
-    color: #424245;
-    margin-bottom: 12px;
-}
-
-.contact-note {
-    font-size: 0.875rem;
-    color: #86868b;
 }
 
 /* レスポンシブ対応 */
@@ -224,43 +84,17 @@ body {
         font-size: 1.125rem;
     }
 
-    .concept {
-        font-size: 1.25rem;
-    }
-
-    .concept-sub {
-        font-size: 1rem;
-    }
-
     .section-title {
         font-size: 1.75rem;
-        margin-bottom: 48px;
+        margin-bottom: 32px;
     }
 
-    .service-item {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 32px 0;
-    }
-
-    .service-number {
-        font-size: 1.25rem;
-    }
-
-    .service-title {
-        font-size: 1.25rem;
-    }
-
-    .services {
+    .about {
         margin-bottom: 80px;
     }
 
-    .stance {
-        margin-bottom: 80px;
-    }
-
-    .contact {
-        padding: 40px 0;
+    .about-text {
+        font-size: 1.125rem;
     }
 }
 
@@ -278,11 +112,7 @@ body {
         font-size: 2rem;
     }
 
-    .concept {
-        font-size: 1.125rem;
-    }
-
-    .concept-sub {
-        font-size: 0.9375rem;
+    .about-text {
+        font-size: 1rem;
     }
 }
