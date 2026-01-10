@@ -131,10 +131,54 @@ body {
     text-decoration: none;
     letter-spacing: 0.05em;
     transition: opacity 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .social-link:hover {
     opacity: 0.6;
+}
+
+.social-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+/* フッター */
+.footer {
+    margin-top: 120px;
+    padding-top: 60px;
+    border-top: 1px solid #e5e5e7;
+    text-align: center;
+}
+
+.footer-nav {
+    margin-bottom: 24px;
+}
+
+.footer-link {
+    font-size: 0.875rem;
+    color: #424245;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.footer-link:hover {
+    opacity: 0.6;
+}
+
+.footer-separator {
+    font-size: 0.875rem;
+    color: #86868b;
+    margin: 0 12px;
+}
+
+.footer-copyright {
+    font-size: 0.75rem;
+    color: #86868b;
+    margin-top: 16px;
 }
 
 /* レスポンシブ対応 */
@@ -167,6 +211,11 @@ body {
         flex-direction: column;
         gap: 24px;
         padding: 60px 0 0 0;
+    }
+
+    .footer {
+        margin-top: 80px;
+        padding-top: 40px;
     }
 }
 
