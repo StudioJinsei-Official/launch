@@ -22,6 +22,7 @@ body {
 /* ヒーローセクション */
 .hero {
     background-color: #faf9f6;
+    width: 100%;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -50,7 +51,7 @@ body {
 .subtitle {
     font-size: 1rem;
     font-weight: 400;
-    color: #86868b;
+    color: #1d1d1f;
     letter-spacing: 0.05em;
 }
 
